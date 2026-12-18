@@ -7,6 +7,7 @@ import asg from '@src/components/shared/images/asg.jpg';
 import datafest from '@src/components/shared/images/datafest.jpg';
 import dealers from '@src/components/shared/images/dealers-app.png';
 import enjoyGeorgia from '@src/components/shared/images/enjoygeorgia.jpg';
+import vpg from '@src/components/shared/images/vpg.jpg';
 
 export const projects = [
   {
@@ -71,5 +72,12 @@ export const projects = [
     title: 'Enjoy Georgia',
     text: 'Private and small-group tours across Georgia — Kazbegi, Svaneti, Gudauri, Tbilisi, food and hidden places. Planned around you by locals.',
     link: 'https://enjoygeorgia.co/en',
+  },
+  {
+    id: 10,
+    icon: vpg,
+    title: 'Viktoria Property Group',
+    text: 'Connecting capital with exceptional real estate opportunities in Georgia. Private advisory for buyers, investors and developers.',
+    link: 'https://vpg-pro.com/en',
   },
 ];
