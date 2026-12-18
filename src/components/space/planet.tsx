@@ -41,7 +41,7 @@ const Planet = ({ size, colors, ring, tilt = -16, bands, className }: PlanetProp
       {ring && <Ring color={ring} tilt={tilt} />}
       <div className="absolute inset-0 overflow-hidden rounded-full" style={sphere}>
         {bands && (
-          <div className="absolute -inset-1/4 rotate-[-10deg]">
+          <div data-bands className="absolute -inset-1/4 rotate-[-10deg]">
             <div
               className="absolute inset-0 opacity-45 mix-blend-overlay"
               style={{

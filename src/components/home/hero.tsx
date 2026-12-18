@@ -66,7 +66,7 @@ const Hero = () => {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const textY = useTransform(scrollYProgress, [0, 0.6], ['0%', '-30%']);
   const textOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
-  const horizonY = useTransform(scrollYProgress, [0, 1], ['0%', '-22%']);
+  const horizonY = useMotionValue('0%');
   const shipX = useMotionValue(0);
   const shipY = useMotionValue(0);
   const shipRotate = useMotionValue(0);
@@ -79,9 +79,12 @@ const Hero = () => {
     const { left, top, width, height } = box.getBoundingClientRect();
     const cx = left + width / 2;
     const cy = top + height / 2;
+    const mobile = window.innerWidth < 768;
+    // below md the horizon stays put: it is larger than Safari's max layer, so moving it repaints tiles
+    horizonY.set(mobile ? '0%' : `${-22 * progress}%`);
     const u = clamp01((progress - LOOP[0].t) / (LOOP[LOOP.length - 1].t - LOOP[0].t));
     // below md: straight out along the nose, unrotated and unscaled; the loop stutters in iOS Safari
-    if (window.innerWidth < 768) {
+    if (mobile) {
       const d = u ** 2 * (cy + height);
       shipX.set(d);
       shipY.set(-d);
@@ -151,7 +154,8 @@ const Hero = () => {
               <motion.div
                 key={duration}
                 aria-hidden
-                className="absolute inset-0 flex items-center justify-center"
+                // below md: no blended bands and no restacking each half orbit, both slow in iOS Safari
+                className="absolute inset-0 flex items-center justify-center max-md:z-0! max-md:[&_[data-bands]]:hidden"
                 animate={path}
                 transition={{ duration, repeat: Infinity, ease: 'linear' }}
               >
@@ -173,7 +177,7 @@ const Hero = () => {
         <motion.div
           aria-hidden
           style={{ y: horizonY }}
-          className="absolute top-[82%] left-1/2 aspect-square w-[190vw] max-w-[2600px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#141130_0%,#0a0820_22%,#05040d_50%)] shadow-[0_-1px_0_0_rgb(255_255_255/0.45),inset_0_28px_70px_-36px_rgb(94_207_242/0.4)] will-change-transform"
+          className="absolute top-[82%] left-1/2 aspect-square w-[190vw] max-w-[2600px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#141130_0%,#0a0820_22%,#05040d_50%)] shadow-[0_-1px_0_0_rgb(255_255_255/0.45),inset_0_28px_70px_-36px_rgb(94_207_242/0.4)] md:will-change-transform"
         />
       </div>
     </section>
