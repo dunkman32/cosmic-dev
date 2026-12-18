@@ -33,8 +33,8 @@ const startStarfield = (canvas: HTMLCanvasElement) => {
 
   const seed = () => {
     const dpr = Math.min(window.devicePixelRatio, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -112,6 +112,8 @@ const startStarfield = (canvas: HTMLCanvasElement) => {
     pointer.ty = (e.clientY / height - 0.5) * 2;
   };
   const onResize = () => {
+    // sized to the large viewport, so a mobile toolbar collapsing mid-scroll changes nothing
+    if (canvas.clientWidth === width && canvas.clientHeight === height) return;
     seed();
     if (reduced) draw(0);
   };
@@ -130,7 +132,10 @@ const startStarfield = (canvas: HTMLCanvasElement) => {
 };
 
 const SpaceBackground = () => (
-  <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <div
+    aria-hidden
+    className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh overflow-hidden"
+  >
     <canvas ref={startStarfield} className="absolute inset-0 size-full" />
   </div>
 );

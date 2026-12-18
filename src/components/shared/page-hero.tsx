@@ -23,7 +23,7 @@ const PageHero = ({ title, desc }: PageHeroProps) => {
       <motion.div
         aria-hidden
         style={{ y: bigPlanetY }}
-        className="absolute top-20 -right-20 md:top-28 md:right-[6%]"
+        className="absolute top-20 -right-20 md:top-28 md:right-[6%] will-change-transform"
       >
         <Planet
           size="clamp(9rem, 20vw, 17rem)"

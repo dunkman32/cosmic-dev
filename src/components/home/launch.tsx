@@ -22,7 +22,7 @@ const Launch = () => {
         className="flex min-h-svh flex-col items-center justify-center px-6 py-24 text-center motion-safe:sticky motion-safe:top-0 motion-safe:h-svh"
       >
         <div ref={slot} className="relative aspect-square w-40 md:w-56">
-          <motion.div style={{ rotate: tilt }} className="size-full">
+          <motion.div style={{ rotate: tilt }} className="size-full will-change-transform">
             <Image src={rocketFrame} alt="" className="size-full" />
           </motion.div>
           <Image

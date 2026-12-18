@@ -244,13 +244,11 @@ const RocketFlight = ({ section, stage, slot, tilt }: RocketFlightProps) => {
 
   // must run after commit: on client navigation the section ref is still null in this subtree's ref callbacks
   useEffect(() => {
-    const sync = () => {
-      track();
-      smooth.jump(progress.get());
-    };
-    sync();
-    window.addEventListener('resize', sync);
-    return () => window.removeEventListener('resize', sync);
+    track();
+    smooth.jump(progress.get());
+    // no jump here: mobile toolbars resize the viewport mid-scroll, and a jump snaps the ship
+    window.addEventListener('resize', track);
+    return () => window.removeEventListener('resize', track);
   });
 
   if (!onClient) return null;
@@ -260,7 +258,7 @@ const RocketFlight = ({ section, stage, slot, tilt }: RocketFlightProps) => {
     <div data-rocket-flight aria-hidden className="pointer-events-none fixed inset-0 -z-5">
       <motion.div
         style={{ x, y, rotate, scale, width: SIZE, height: SIZE }}
-        className="absolute top-0 left-0"
+        className="absolute top-0 left-0 will-change-transform"
       >
         <Image src={rocketShip} alt="" className="size-full" />
       </motion.div>

@@ -48,7 +48,7 @@ const Services = () => {
         <motion.div
           ref={measure}
           style={{ x }}
-          className="flex w-max gap-5 px-6 md:gap-6 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]"
+          className="flex w-max gap-5 px-6 md:gap-6 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] will-change-transform"
         >
           {services.map(({ id, desc }, i) => {
             const { icon: Icon, look } = LOOKS[i];

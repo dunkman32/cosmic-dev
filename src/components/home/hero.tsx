@@ -7,13 +7,15 @@ import Planet, { type PlanetLook } from '@src/components/space/planet';
 import RocketLottie from '@src/components/space/rocket-lottie';
 import { follow, type Point } from '@src/components/space/flight-path';
 
-// x/y are percentages of the rocket box, so the orbit scales with it
+// translate is in percentages of the rocket box, so the orbit scales with it.
+// One transform string, not x/y/scale: motion runs it natively, so Safari doesn't repaint the planets.
 const orbitPath = (rx: number, ry: number, phase: number, steps = 60) => {
   const angles = Array.from({ length: steps + 1 }, (_, i) => phase + (i / steps) * Math.PI * 2);
   return {
-    x: angles.map((a) => `${(Math.cos(a) * rx).toFixed(2)}%`),
-    y: angles.map((a) => `${(Math.sin(a) * ry).toFixed(2)}%`),
-    scale: angles.map((a) => 0.7 + 0.3 * Math.sin(a)),
+    transform: angles.map(
+      (a) =>
+        `translate(${(Math.cos(a) * rx).toFixed(2)}%, ${(Math.sin(a) * ry).toFixed(2)}%) scale(${(0.7 + 0.3 * Math.sin(a)).toFixed(3)})`,
+    ),
     zIndex: angles.map((a) => (Math.sin(a) > 0 ? 20 : 0)),
   };
 };
@@ -65,10 +67,10 @@ const Hero = () => {
   const textY = useTransform(scrollYProgress, [0, 0.6], ['0%', '-30%']);
   const textOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
   const horizonY = useTransform(scrollYProgress, [0, 1], ['0%', '-22%']);
-  const horizonScale = useTransform(scrollYProgress, [0, 1], [1, 1.25]);
   const shipX = useMotionValue(0);
   const shipY = useMotionValue(0);
   const shipRotate = useMotionValue(0);
+  const shipScale = useTransform(scrollYProgress, [0.02, 0.4], [1, 0.6]);
   const farPlanetY = useTransform(scrollYProgress, [0, 1], ['0%', '160%']);
 
   useMotionValueEvent(scrollYProgress, 'change', (progress) => {
@@ -97,7 +99,7 @@ const Hero = () => {
       <div className="sticky top-0 h-svh overflow-hidden">
         <motion.div
           style={{ y: farPlanetY }}
-          className="absolute top-[18%] left-[6%] opacity-80 md:top-[14%] md:left-[44%]"
+          className="absolute top-[18%] left-[6%] opacity-80 md:top-[14%] md:left-[44%] will-change-transform"
         >
           <Planet
             size="clamp(1.5rem, 3vw, 2.5rem)"
@@ -110,7 +112,7 @@ const Hero = () => {
         <div className="relative z-10 mx-auto grid h-full max-w-7xl content-center items-center gap-4 px-6 pt-16 pb-[18vh] md:grid-cols-[1.2fr_1fr] md:gap-8 md:pb-[12vh]">
           <motion.div
             style={{ y: textY, opacity: textOpacity }}
-            className="order-2 text-center md:order-1 md:text-left"
+            className="order-2 text-center md:order-1 md:text-left will-change-transform"
           >
             <h1 className="font-display text-[clamp(2.25rem,4.6vw,4.75rem)] leading-[1.02] font-bold tracking-tight">
               Convert your ideas into software!
@@ -148,8 +150,8 @@ const Hero = () => {
             <div ref={frame} className="relative z-10">
               <RocketLottie part="frame" className="w-full" />
               <motion.div
-                style={{ x: shipX, y: shipY, rotate: shipRotate }}
-                className="absolute inset-0"
+                style={{ x: shipX, y: shipY, rotate: shipRotate, scale: shipScale }}
+                className="absolute inset-0 will-change-transform"
               >
                 <RocketLottie part="ship" className="size-full" />
               </motion.div>
@@ -159,8 +161,8 @@ const Hero = () => {
 
         <motion.div
           aria-hidden
-          style={{ y: horizonY, scale: horizonScale }}
-          className="absolute top-[82%] left-1/2 aspect-square w-[190vw] max-w-[2600px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#141130_0%,#0a0820_22%,#05040d_50%)] shadow-[0_-1px_0_0_rgb(255_255_255/0.45),inset_0_28px_70px_-36px_rgb(94_207_242/0.4)]"
+          style={{ y: horizonY }}
+          className="absolute top-[82%] left-1/2 aspect-square w-[190vw] max-w-[2600px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#141130_0%,#0a0820_22%,#05040d_50%)] shadow-[0_-1px_0_0_rgb(255_255_255/0.45),inset_0_28px_70px_-36px_rgb(94_207_242/0.4)] will-change-transform"
         />
       </div>
     </section>
