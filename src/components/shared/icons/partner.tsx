@@ -1,5 +1,3 @@
-/* eslint-disable max-len */
-
 const Partner = () => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="456.628" height="603.648" viewBox="0 0 456.628 603.648">

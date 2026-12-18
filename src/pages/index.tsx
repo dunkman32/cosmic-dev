@@ -1,22 +1,27 @@
+import type { ReactElement } from 'react';
 import Layout from '@src/components/layout';
-import MainsHeader from '@src/components/home/header';
-import Difference from '@src/components/home/difference';
-import Partner from '@src/components/home/partner';
-import Deliver from '@src/components/home/deliver';
+import Hero from '@src/components/home/hero';
+import Services from '@src/components/home/services';
+import Stats from '@src/components/home/stats';
 import Stack from '@src/components/home/stack';
+import Features from '@src/components/home/features';
+import Partners from '@src/components/home/partners';
+import Launch from '@src/components/home/launch';
 
 const Home = () => {
   return (
     <>
-      <MainsHeader />
+      <Hero />
+      <Services />
+      <Stats />
       <Stack />
-      <Difference />
-      <Deliver />
-      <Partner />
+      <Features />
+      <Partners />
+      <Launch />
     </>
   );
 };
 
-Home.getLayout = (page: JSX.Element) => <Layout>{page}</Layout>;
+Home.getLayout = (page: ReactElement) => <Layout>{page}</Layout>;
 
 export default Home;

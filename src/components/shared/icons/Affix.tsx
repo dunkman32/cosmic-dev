@@ -1,5 +1,3 @@
-/* eslint-disable max-len */
-
 const AffixSvg = () => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 50" height="60">

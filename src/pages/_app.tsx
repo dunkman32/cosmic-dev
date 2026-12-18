@@ -1,34 +1,36 @@
-// eslint-disable-next-line import/no-unresolved
 import type { AppProps } from 'next/app';
-import '../../styles/globals.css';
-import { NextPage } from 'next';
-import { createTheme, CssBaseline } from '@mui/material';
-import { ThemeProvider as SCThemeProvider, ThemeProvider } from 'styled-components';
+import type { NextPage } from 'next';
+import type { ReactElement } from 'react';
+import Head from 'next/head';
+import { Inter, Space_Grotesk } from 'next/font/google';
+import { MotionConfig } from 'motion/react';
 import Provider from '@src/components/provider';
-import { GlobalStyle } from '@src/components/shared/globalStyled';
-// eslint-disable-next-line import/no-unresolved
-// import 'animate.css/animate.min.css';
-// service_qta621b
+import '@root/styles/globals.css';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' });
+
 export interface AppPropsWithLayout extends AppProps {
   Component: NextPage & {
-    getLayout?: (page: JSX.Element) => JSX.Element;
+    getLayout?: (page: ReactElement) => ReactElement;
   };
 }
 
 function MyApp({ Component, pageProps, ...props }: AppPropsWithLayout) {
-  const theme = createTheme();
   return (
-    <ThemeProvider theme={theme}>
-      <SCThemeProvider theme={{}}>
-        <CssBaseline />
-        <GlobalStyle />
+    <MotionConfig reducedMotion="user">
+      <Head>
+        <title>Cosmic Dev</title>
+        <meta
+          name="description"
+          content="Our goal is to bring your ideas to life and help you develop your business successfully"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+      <div className={`${inter.variable} ${spaceGrotesk.variable} font-sans`}>
         <Provider Component={Component} pageProps={pageProps} {...props} />
-      </SCThemeProvider>
-      <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css"
-      />
-    </ThemeProvider>
+      </div>
+    </MotionConfig>
   );
 }
 

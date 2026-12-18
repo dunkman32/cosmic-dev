@@ -1,5 +1,3 @@
-/* eslint-disable max-len */
-
 const SectionOne = () => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="477.999" height="574.173" viewBox="0 0 477.999 574.173">

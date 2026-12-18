@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unresolved */
 import { AppPropsWithLayout } from '@src/pages/_app';
 
 const CustomProvider = ({ Component, pageProps }: AppPropsWithLayout) => {

@@ -39,3 +39,6 @@ yarn-error.log*
 
 # eslintcache
 .eslintcache
+
+# yarn
+.yarn/install-state.gz

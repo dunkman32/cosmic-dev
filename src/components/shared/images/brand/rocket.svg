@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="215 235 1480 1480" width="1480" height="1480">
+  <defs>
+    <linearGradient id="chevL" gradientUnits="userSpaceOnUse" x1="566" y1="650" x2="330" y2="1000">
+      <stop offset="0" stop-color="#ff7a12"/>
+      <stop offset="0.6" stop-color="#a033e8"/>
+      <stop offset="1" stop-color="#d0508f"/>
+    </linearGradient>
+    <linearGradient id="chevR" gradientUnits="userSpaceOnUse" x1="1560" y1="1010" x2="1347" y2="1390">
+      <stop offset="0" stop-color="#ff7a12"/>
+      <stop offset="0.35" stop-color="#ff7a12"/>
+      <stop offset="1" stop-color="#9b34f0"/>
+    </linearGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="1548" y1="360" x2="672" y2="915">
+      <stop offset="0" stop-color="#5fd0ee"/>
+      <stop offset="0.5" stop-color="#6cb4ee"/>
+      <stop offset="0.8" stop-color="#52c4ee"/>
+      <stop offset="1" stop-color="#6aa6ee"/>
+    </linearGradient>
+    <linearGradient id="purple" gradientUnits="userSpaceOnUse" x1="1548" y1="360" x2="1060" y2="1295">
+      <stop offset="0" stop-color="#cc4fc8"/>
+      <stop offset="0.5" stop-color="#b048dc"/>
+      <stop offset="1" stop-color="#9b3cf2"/>
+    </linearGradient>
+    <linearGradient id="nose" gradientUnits="userSpaceOnUse" x1="1370" y1="440" x2="1530" y2="470">
+      <stop offset="0" stop-color="#7f9cec"/>
+      <stop offset="1" stop-color="#c257cf"/>
+    </linearGradient>
+    <linearGradient id="window" gradientUnits="userSpaceOnUse" x1="1275" y1="575" x2="1355" y2="660">
+      <stop offset="0" stop-color="#62c6ee"/>
+      <stop offset="1" stop-color="#a45ae6"/>
+    </linearGradient>
+    <linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="1218" y1="724" x2="400" y2="1590">
+      <stop offset="0" stop-color="#ff7a12"/>
+      <stop offset="0.55" stop-color="#f47a2a"/>
+      <stop offset="0.78" stop-color="#c85aa0"/>
+      <stop offset="1" stop-color="#9b3cf2"/>
+    </linearGradient>
+    <linearGradient id="trailL" gradientUnits="userSpaceOnUse" x1="690" y1="1112" x2="300" y2="1282">
+      <stop offset="0" stop-color="#f47a2a"/>
+      <stop offset="1" stop-color="#9b3cf2"/>
+    </linearGradient>
+    <linearGradient id="trailR" gradientUnits="userSpaceOnUse" x1="870" y1="1268" x2="735" y2="1620">
+      <stop offset="0" stop-color="#f47a2a"/>
+      <stop offset="1" stop-color="#9b3cf2"/>
+    </linearGradient>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="1010" y1="940" x2="330" y2="1660">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <filter id="speckle" filterUnits="userSpaceOnUse" x="0" y="0" width="1932" height="1932" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="n"/>
+      <feComposite in="SourceGraphic" in2="n" operator="arithmetic" k1="0" k2="1.2" k3="1.6" k4="-0.75"/>
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues="0 1"/>
+        <feFuncG type="discrete" tableValues="0 1"/>
+        <feFuncB type="discrete" tableValues="0 1"/>
+      </feComponentTransfer>
+    </filter>
+    <mask id="dissolve" maskUnits="userSpaceOnUse" x="0" y="0" width="1932" height="1932">
+      <rect width="1932" height="1932" fill="url(#fade)" filter="url(#speckle)"/>
+    </mask>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="22" result="b"/>
+      <feComponentTransfer in="b" result="g"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <polygon points="566,642 250,832 250,888 566,1088 566,1002 350,860 566,726" fill="url(#chevL)"/>
+  <polygon points="1347,950 1660,1140 1660,1200 1347,1390 1347,1306 1562,1170 1347,1034" fill="url(#chevR)"/>
+
+  <g mask="url(#dissolve)">
+    <polygon points="1218,724 930,985 590,1335 395,1600 715,1310 975,1050" fill="url(#flame)"/>
+    <path d="M690,1112 Q520,1250 300,1282" fill="none" stroke="url(#trailL)" stroke-width="32" stroke-dasharray="200 60 90 60 30 400"/>
+    <path d="M872,1268 Q770,1400 735,1620" fill="none" stroke="url(#trailR)" stroke-width="32" stroke-dasharray="170 70 80 60 30 400"/>
+  </g>
+
+  <polygon points="1558,347 1340,442 1482,580" fill="url(#nose)"/>
+  <polygon points="1544,340 1574,332 1569,364" fill="#cc4fc8"/>
+  <g fill="none" stroke-width="44" stroke-linejoin="miter" stroke-miterlimit="6">
+    <path d="M1548,362 C1400,374 1265,440 1170,545 L1000,735" stroke="url(#blue)"/>
+    <path d="M1000,735 L812,765 L672,915 L800,920 L850,948 L1000,770 Z" stroke="url(#blue)"/>
+    <path d="M1546,360 C1548,470 1510,590 1430,680 L1195,945" stroke="url(#purple)"/>
+    <path d="M1195,945 L1195,1140 L1060,1295 L1050,1140 L1022,1100 Z" stroke="url(#purple)"/>
+  </g>
+  <circle cx="1315" cy="615" r="57" fill="url(#window)"/>
+
+  <circle cx="724" cy="604" r="20" fill="#ff7a12"/>
+  <circle cx="1521" cy="856" r="20" fill="#ff7a12"/>
+
+  <rect x="-19" y="-19" width="38" height="38" fill="#f47a2a" transform="translate(751,1052) rotate(45)"/>
+  <rect x="-18" y="-18" width="36" height="36" fill="#f47a2a" transform="translate(925,1210) rotate(45)"/>
+  <rect x="-18" y="-18" width="36" height="36" fill="#d9688a" transform="translate(490,1350) rotate(45)"/>
+  <rect x="-18" y="-18" width="36" height="36" fill="#9b3cf2" transform="translate(682,1437) rotate(45)"/>
+
+  <g fill="#fff" filter="url(#glow)">
+    <path d="M938,378 Q938,476 1032,476 Q938,476 938,574 Q938,476 844,476 Q938,476 938,378 Z"/>
+  </g>
+  <g fill="#fff" filter="url(#glow)">
+    <path d="M971,1432 Q971,1494 1031,1494 Q971,1494 971,1556 Q971,1494 911,1494 Q971,1494 971,1432 Z"/>
+  </g>
+</svg>

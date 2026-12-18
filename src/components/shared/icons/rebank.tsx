@@ -1,5 +1,3 @@
-/* eslint-disable max-len */
-
 const RebankIcon = () => {
   return (
     <svg width="115" height="30" viewBox="0 0 115 30" fill="none" xmlns="http://www.w3.org/2000/svg">

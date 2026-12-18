@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 
 const Identomat = () => {
@@ -7,7 +7,7 @@ const Identomat = () => {
   const [disable, setDisable] = useState(false);
 
   const handleMessage = useCallback(
-    (e: any) => {
+    (e: MessageEvent) => {
       if (disable) return;
       if (e.origin !== 'https://widget.identomat.com') return;
       if (e.data !== 'DONE') return;
