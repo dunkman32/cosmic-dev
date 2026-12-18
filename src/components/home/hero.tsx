@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@src/components/ui/button';
 import Planet, { type PlanetLook } from '@src/components/space/planet';
 import RocketLottie from '@src/components/space/rocket-lottie';
-import { follow, type Point } from '@src/components/space/flight-path';
+import { clamp01, follow, type Point } from '@src/components/space/flight-path';
 
 // translate is in percentages of the rocket box, so the orbit scales with it.
 // One transform string, not x/y/scale: motion runs it natively, so Safari doesn't repaint the planets.
@@ -70,7 +70,7 @@ const Hero = () => {
   const shipX = useMotionValue(0);
   const shipY = useMotionValue(0);
   const shipRotate = useMotionValue(0);
-  const shipScale = useTransform(scrollYProgress, [0.02, 0.4], [1, 0.6]);
+  const shipScale = useMotionValue(1);
   const farPlanetY = useTransform(scrollYProgress, [0, 1], ['0%', '160%']);
 
   useMotionValueEvent(scrollYProgress, 'change', (progress) => {
@@ -79,6 +79,16 @@ const Hero = () => {
     const { left, top, width, height } = box.getBoundingClientRect();
     const cx = left + width / 2;
     const cy = top + height / 2;
+    const u = clamp01((progress - LOOP[0].t) / (LOOP[LOOP.length - 1].t - LOOP[0].t));
+    // below md: straight out along the nose, unrotated and unscaled; the loop stutters in iOS Safari
+    if (window.innerWidth < 768) {
+      const d = u ** 2 * (cy + height);
+      shipX.set(d);
+      shipY.set(-d);
+      shipRotate.set(0);
+      shipScale.set(1);
+      return;
+    }
     const at = follow(
       LOOP.map(({ t }) => t),
       LOOP.map((p): Point =>
@@ -92,6 +102,7 @@ const Hero = () => {
     shipY.set(at.y);
     // the artwork points up-right, so the travel angle needs +45°
     shipRotate.set(at.heading + 45);
+    shipScale.set(1 - 0.4 * u);
   });
 
   return (
