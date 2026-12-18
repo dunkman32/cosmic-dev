@@ -2,13 +2,12 @@ import type { AppProps } from 'next/app';
 import type { NextPage } from 'next';
 import type { ReactElement } from 'react';
 import Head from 'next/head';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import { MotionConfig } from 'motion/react';
 import Provider from '@src/components/provider';
 import '@root/styles/globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' });
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' });
 
 export interface AppPropsWithLayout extends AppProps {
   Component: NextPage & {
@@ -27,7 +26,7 @@ function MyApp({ Component, pageProps, ...props }: AppPropsWithLayout) {
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <div className={`${inter.variable} ${spaceGrotesk.variable} font-sans`}>
+      <div className={`${archivo.variable} font-sans`}>
         <Provider Component={Component} pageProps={pageProps} {...props} />
       </div>
     </MotionConfig>

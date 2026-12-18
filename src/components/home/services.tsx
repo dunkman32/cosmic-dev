@@ -42,7 +42,7 @@ const Services = () => {
     <section ref={ref} id="services" className="relative h-[320vh]">
       <div className="sticky top-0 flex h-svh flex-col justify-center gap-8 overflow-hidden pt-16 md:gap-12">
         <div className="mx-auto w-full max-w-6xl px-6">
-          <SectionTitle eyebrow="Services">Superb services to diverse industries</SectionTitle>
+          <SectionTitle>Superb services to diverse industries</SectionTitle>
         </div>
 
         <motion.div
@@ -55,17 +55,9 @@ const Services = () => {
             return (
               <article
                 key={id}
-                className="group glass relative flex h-[min(28rem,54svh)] w-[78vw] max-w-[23rem] shrink-0 flex-col overflow-hidden rounded-[2rem] p-7"
+                className="group relative flex h-[min(28rem,54svh)] w-[78vw] max-w-[23rem] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-space-2/75 p-7"
               >
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -top-1/4 -right-1/4 size-3/4 rounded-full opacity-30 blur-3xl transition duration-700 group-hover:opacity-60"
-                  style={{ background: look.colors[1] }}
-                />
-                <div className="relative flex items-center justify-between text-white/45">
-                  <span className="font-display text-sm tabular-nums">0{i + 1}</span>
-                  <Icon className="size-5" />
-                </div>
+                <Icon className="size-5 text-white/50" />
                 <div className="relative flex flex-1 items-center justify-center">
                   <Planet
                     size="clamp(6.5rem, 20svh, 11rem)"
@@ -82,7 +74,7 @@ const Services = () => {
         </motion.div>
 
         <div className="mx-auto h-1 w-40 overflow-hidden rounded-full bg-white/10">
-          <motion.div style={{ scaleX: progress }} className="bg-brand h-full origin-left" />
+          <motion.div style={{ scaleX: progress }} className="h-full origin-left bg-white" />
         </div>
       </div>
     </section>

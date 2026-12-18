@@ -1,9 +1,6 @@
 import { LifeBuoy, Zap } from 'lucide-react';
 import { features } from '@src/data/features';
-import Planet from '@src/components/space/planet';
-import Reveal from '@src/components/ui/reveal';
 import SectionTitle from '@src/components/ui/section-title';
-import SpotlightCard from '@src/components/ui/spotlight-card';
 
 const ICONS = [LifeBuoy, Zap];
 
@@ -12,38 +9,26 @@ const Features = () => {
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <SectionTitle eyebrow="Features">Deliver instant answers with knowledge base</SectionTitle>
+      <SectionTitle>Deliver instant answers with knowledge base</SectionTitle>
 
-      <div className="mt-14 grid gap-4 md:grid-cols-5 md:grid-rows-2">
-        <Reveal className="md:col-span-3 md:row-span-2">
-          <SpotlightCard className="flex h-full min-h-80 flex-col justify-end p-8 md:p-10">
-            <Planet
-              size="clamp(12rem, 30vw, 20rem)"
-              colors={['#ffd1f3', '#a13cf0', '#1b0636']}
-              ring="#ffb47a"
-              tilt={-20}
-              className="absolute -top-16 -right-16 opacity-90 transition duration-1000 group-hover/spot:rotate-6"
-            />
-            <p className="font-display relative max-w-md text-3xl leading-tight font-semibold tracking-tight md:text-4xl">
-              {lead.text}
-            </p>
-          </SpotlightCard>
-        </Reveal>
-
-        {items.map(({ id, title, text }, i) => {
-          const Icon = ICONS[i];
-          return (
-            <Reveal key={id} delay={0.12 * (i + 1)} className="md:col-span-2">
-              <SpotlightCard className="h-full p-8">
-                <div className="bg-brand mb-6 grid size-12 place-items-center rounded-2xl shadow-[0_10px_30px_-8px_rgb(161_60_240/0.8)]">
-                  <Icon className="size-6" />
-                </div>
-                <h3 className="font-display text-2xl font-semibold">{title}</h3>
-                <p className="mt-3 text-white/60">{text}</p>
-              </SpotlightCard>
-            </Reveal>
-          );
-        })}
+      <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-[1.1fr_1fr] md:gap-20">
+        <p className="font-display text-2xl leading-snug font-semibold tracking-tight md:text-3xl">
+          {lead.text}
+        </p>
+        <ul className="divide-y divide-white/15 border-y border-white/15">
+          {items.map(({ id, title, text }, i) => {
+            const Icon = ICONS[i];
+            return (
+              <li key={id} className="py-8">
+                <h3 className="flex items-center gap-3 text-xl font-semibold md:text-2xl">
+                  <Icon className="size-5 shrink-0 text-white/60" />
+                  {title}
+                </h3>
+                <p className="mt-3 max-w-[65ch] text-white/70">{text}</p>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

@@ -4,9 +4,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { projects } from '@src/data/projects';
 import { cn } from '@src/components/lib/utils';
-import Reveal from '@src/components/ui/reveal';
 import BrowserFrame, { hostOf } from '@src/components/projects/browser-frame';
-import { GLOWS } from '@src/components/space/glows';
 
 const ProjectRow = ({ project, index }: { project: (typeof projects)[number]; index: number }) => {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -25,41 +23,40 @@ const ProjectRow = ({ project, index }: { project: (typeof projects)[number]; in
     >
       <motion.div
         style={{ rotateX, scale, opacity, transformPerspective: 1400 }}
-        className={cn('relative', flip && 'md:order-2')}
+        className={cn(
+          'motion-reduce:transform-none! motion-reduce:opacity-100!',
+          flip && 'md:order-2',
+        )}
       >
-        <div
-          aria-hidden
-          className="absolute inset-[12%] rounded-full opacity-40 blur-[90px] transition duration-700 group-hover:opacity-75"
-          style={{ background: GLOWS[index % GLOWS.length] }}
-        />
         <BrowserFrame
           src={project.icon}
           alt={project.title}
           host={host}
-          className="transition duration-500 group-hover:-translate-y-2"
+          className="transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1"
         />
       </motion.div>
-      <Reveal className={cn(flip && 'md:order-1')}>
-        <span className="font-display text-sm text-white/40 tabular-nums">
-          {String(index + 1).padStart(2, '0')} · {host}
-        </span>
-        <h2 className="font-display mt-3 text-4xl font-bold tracking-tight md:text-5xl">
+      <motion.div
+        initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
+        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        viewport={{ once: true, margin: '0px 0px -12% 0px' }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className={cn(flip && 'md:order-1')}
+      >
+        <span className="text-sm text-white/55">{host}</span>
+        <h2 className="font-display mt-3 text-3xl font-bold tracking-tight md:text-4xl">
           {project.title}
         </h2>
-        <p className="mt-5 line-clamp-4 text-white/60 md:text-lg">{project.text}</p>
-        <span className="glass mt-8 grid size-12 place-items-center rounded-full transition duration-300 group-hover:bg-white group-hover:text-space">
-          <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" />
+        <p className="mt-5 line-clamp-4 text-white/70 md:text-lg">{project.text}</p>
+        <span className="mt-8 grid size-12 place-items-center rounded-full border border-white/20 transition-colors duration-150 group-hover:border-white group-hover:bg-white group-hover:text-space">
+          <ArrowRight className="size-5" />
         </span>
-      </Reveal>
+      </motion.div>
     </Link>
   );
 };
 
 const ProjectList = () => (
-  <section
-    id="list"
-    className="mx-auto flex max-w-6xl scroll-mt-24 flex-col gap-28 px-6 pb-16 md:gap-40"
-  >
+  <section className="mx-auto flex max-w-6xl flex-col gap-24 px-6 pb-16 md:gap-32">
     {projects.map((project, i) => (
       <ProjectRow key={project.id} project={project} index={i} />
     ))}

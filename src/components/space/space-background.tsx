@@ -18,16 +18,6 @@ interface Meteor {
   life: number;
 }
 
-const sparkle = (ctx: CanvasRenderingContext2D, x: number, y: number, size: number) => {
-  ctx.beginPath();
-  ctx.moveTo(x, y - size);
-  ctx.quadraticCurveTo(x, y, x + size, y);
-  ctx.quadraticCurveTo(x, y, x, y + size);
-  ctx.quadraticCurveTo(x, y, x - size, y);
-  ctx.quadraticCurveTo(x, y, x, y - size);
-  ctx.fill();
-};
-
 const startStarfield = (canvas: HTMLCanvasElement) => {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('2D canvas context is unavailable');
@@ -68,21 +58,18 @@ const startStarfield = (canvas: HTMLCanvasElement) => {
     pointer.x += (pointer.tx - pointer.x) * 0.04;
     pointer.y += (pointer.ty - pointer.y) * 0.04;
     ctx.clearRect(0, 0, width, height);
+    const scroll = window.scrollY;
 
     for (const s of stars) {
-      const shift = window.scrollY * s.depth * 0.18;
+      const shift = scroll * s.depth * 0.18;
       const x = (((s.x + pointer.x * s.depth * 18) % width) + width) % width;
       const y = (((s.y - shift + pointer.y * s.depth * 18) % height) + height) % height;
       const twinkle = reduced ? 1 : 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
       ctx.globalAlpha = twinkle * (0.3 + 0.7 * s.depth);
       ctx.fillStyle = s.color;
-      if (s.depth > 0.93) {
-        sparkle(ctx, x, y, s.r * 3.2 * (0.7 + twinkle * 0.3));
-      } else {
-        ctx.beginPath();
-        ctx.arc(x, y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      ctx.beginPath();
+      ctx.arc(x, y, s.r, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     if (!reduced && time > nextMeteor) {
@@ -144,9 +131,6 @@ const startStarfield = (canvas: HTMLCanvasElement) => {
 
 const SpaceBackground = () => (
   <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div className="animate-drift absolute -top-1/4 -left-1/4 size-[70vmax] rounded-full bg-nebula/20 blur-[140px]" />
-    <div className="animate-drift absolute top-1/3 -right-1/3 size-[60vmax] rounded-full bg-comet/10 blur-[140px] [animation-delay:-9s]" />
-    <div className="animate-drift absolute -bottom-1/3 left-1/4 size-[55vmax] rounded-full bg-sun/10 blur-[160px] [animation-delay:-18s]" />
     <canvas ref={startStarfield} className="absolute inset-0 size-full" />
   </div>
 );

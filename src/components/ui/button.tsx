@@ -4,13 +4,12 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 const buttonVariants = cva(
-  'group/button relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-medium whitespace-nowrap transition duration-300 focus-visible:ring-2 focus-visible:ring-comet focus-visible:ring-offset-2 focus-visible:ring-offset-space focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
+  'group/button relative inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-space focus-visible:outline-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default:
-          'bg-brand text-white shadow-[0_10px_40px_-10px_rgb(161_60_240/0.8)] hover:scale-[1.04] hover:shadow-[0_14px_50px_-8px_rgb(255_122_26/0.7)] active:scale-[0.98]',
-        ghost: 'glass text-white hover:bg-white/10 active:scale-[0.98]',
+        default: 'bg-white text-space hover:bg-white/85',
+        ghost: 'border border-white/20 text-white hover:border-white/45 hover:bg-white/5',
       },
       size: {
         default: 'h-12 px-7 text-base',

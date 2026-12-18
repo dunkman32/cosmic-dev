@@ -4,7 +4,7 @@ const Neollet = () => {
       xmlns="http://www.w3.org/2000/svg"
       version="1.1"
       width="215"
-      height="130"
+      height="65"
       viewBox="0 0 1920 358"
     >
       <g enableBackground="new">

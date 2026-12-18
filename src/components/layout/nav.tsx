@@ -7,9 +7,10 @@ import { Menu, X } from 'lucide-react';
 import { contactLink, navbar } from '@src/data/nav';
 import { cn } from '@src/components/lib/utils';
 import { Button } from '@src/components/ui/button';
-import { EASE_OUT } from '@src/components/ui/reveal';
 import rocket from '@src/components/shared/images/brand/rocket.svg';
 import wordmark from '@src/components/shared/images/brand/wordmark.png';
+
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 const isActive = (pathname: string, link: string) => {
   const path = link.split('#')[0];
@@ -34,13 +35,13 @@ const Nav = () => {
     <>
       <motion.header
         animate={{ y: hidden && !open ? '-130%' : '0%' }}
-        transition={{ duration: 0.45, ease: EASE_OUT }}
+        transition={{ duration: 0.3, ease: EASE_OUT }}
         className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:pt-4"
       >
-        <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-space/55 pr-2 pl-3 shadow-[0_10px_40px_-20px_rgb(161_60_240/0.6)] backdrop-blur-xl">
+        <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-space/75 pr-2 pl-3 backdrop-blur-xl">
           <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
             <Image src={rocket} alt="" className="size-9 object-contain" priority />
-            <Image src={wordmark} alt="Cosmic Dev" className="h-3.5 w-auto" priority />
+            <Image src={wordmark} alt="Cosmic Dev" sizes="8rem" className="h-3.5 w-auto" priority />
           </Link>
 
           <ul className="hidden items-center gap-1 md:flex">
@@ -52,7 +53,7 @@ const Nav = () => {
                     href={link}
                     className={cn(
                       'block rounded-full px-4 py-2 text-sm transition-colors',
-                      active ? 'text-white' : 'text-white/60 hover:text-white',
+                      active ? 'text-white' : 'text-white/65 hover:text-white',
                     )}
                   >
                     {desc}
@@ -60,7 +61,7 @@ const Nav = () => {
                   {active && (
                     <motion.span
                       layoutId="nav-planet"
-                      className="absolute -bottom-0.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-sun shadow-[0_0_10px_2px_var(--color-sun)]"
+                      className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-white"
                     />
                   )}
                 </li>
@@ -97,16 +98,16 @@ const Nav = () => {
               {[...navbar, contactLink].map(({ id, desc, link }, i) => (
                 <motion.li
                   key={id}
-                  initial={{ opacity: 0, x: -40 }}
+                  initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.08 * i, duration: 0.6, ease: EASE_OUT }}
+                  transition={{ delay: 0.04 * i, duration: 0.3, ease: EASE_OUT }}
                 >
                   <Link
                     href={link}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      'font-display text-5xl font-bold tracking-tight',
-                      isActive(pathname, link) ? 'text-gradient' : 'text-white',
+                      'font-display text-4xl font-bold tracking-tight',
+                      isActive(pathname, link) ? 'text-white' : 'text-white/55',
                     )}
                   >
                     {desc}

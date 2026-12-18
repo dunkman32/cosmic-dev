@@ -33,7 +33,7 @@ const Planet = ({ size, colors, ring, tilt = -16, bands, className }: PlanetProp
   const [light, mid, dark] = colors;
   const sphere: CSSProperties = {
     background: `radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 42%, ${dark} 100%)`,
-    boxShadow: `0 0 70px -6px ${mid}aa, inset -18px -22px 44px rgb(0 0 0 / 0.55), inset 6px 8px 22px rgb(255 255 255 / 0.2)`,
+    boxShadow: `inset -18px -22px 44px rgb(0 0 0 / 0.55), inset 6px 8px 22px rgb(255 255 255 / 0.2)`,
   };
 
   return (
@@ -48,12 +48,12 @@ const Planet = ({ size, colors, ring, tilt = -16, bands, className }: PlanetProp
                 backgroundImage: `repeating-linear-gradient(180deg, transparent 0 9%, ${light} 11% 14%, transparent 16% 22%, ${dark} 24% 27%)`,
               }}
             />
-            {/* one spot per horizontal tile, so the scroll loops without a seam */}
+            {/* one spot per two-planet-wide tile; sliding one tile loops without a seam */}
             <div
-              className="animate-planet-spin absolute inset-0 opacity-70 mix-blend-soft-light"
+              className="animate-planet-spin absolute inset-y-0 left-[-200%] w-[400%] opacity-70 mix-blend-soft-light"
               style={{
                 backgroundImage: `radial-gradient(ellipse 9% 5% at 30% 58%, ${light}, transparent)`,
-                backgroundSize: '200% 100%',
+                backgroundSize: '50% 100%',
                 backgroundRepeat: 'repeat-x',
               }}
             />

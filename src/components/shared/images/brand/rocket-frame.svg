@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="215 235 1480 1480" width="1480" height="1480">
+  <defs>
+    <linearGradient id="chevL" gradientUnits="userSpaceOnUse" x1="566" y1="650" x2="330" y2="1000">
+      <stop offset="0" stop-color="#ff7a12"/>
+      <stop offset="0.6" stop-color="#a033e8"/>
+      <stop offset="1" stop-color="#d0508f"/>
+    </linearGradient>
+    <linearGradient id="chevR" gradientUnits="userSpaceOnUse" x1="1560" y1="1010" x2="1347" y2="1390">
+      <stop offset="0" stop-color="#ff7a12"/>
+      <stop offset="0.35" stop-color="#ff7a12"/>
+      <stop offset="1" stop-color="#9b34f0"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="22" result="b"/>
+      <feComponentTransfer in="b" result="g"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <polygon points="566,642 250,832 250,888 566,1088 566,1002 350,860 566,726" fill="url(#chevL)"/>
+  <polygon points="1347,950 1660,1140 1660,1200 1347,1390 1347,1306 1562,1170 1347,1034" fill="url(#chevR)"/>
+  <circle cx="724" cy="604" r="20" fill="#ff7a12"/>
+  <circle cx="1521" cy="856" r="20" fill="#ff7a12"/>
+  <rect x="-19" y="-19" width="38" height="38" fill="#f47a2a" transform="translate(751,1052) rotate(45)"/>
+  <rect x="-18" y="-18" width="36" height="36" fill="#f47a2a" transform="translate(925,1210) rotate(45)"/>
+  <rect x="-18" y="-18" width="36" height="36" fill="#d9688a" transform="translate(490,1350) rotate(45)"/>
+  <rect x="-18" y="-18" width="36" height="36" fill="#9b3cf2" transform="translate(682,1437) rotate(45)"/>
+  <g fill="#fff" filter="url(#glow)">
+    <path d="M938,378 Q938,476 1032,476 Q938,476 938,574 Q938,476 844,476 Q938,476 938,378 Z"/>
+  </g>
+  <g fill="#fff" filter="url(#glow)">
+    <path d="M971,1432 Q971,1494 1031,1494 Q971,1494 971,1556 Q971,1494 911,1494 Q971,1494 971,1432 Z"/>
+  </g>
+</svg>

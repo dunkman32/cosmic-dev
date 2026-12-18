@@ -1,13 +1,11 @@
 import { useRef } from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { ChevronDown } from 'lucide-react';
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@src/components/ui/button';
 import Planet, { type PlanetLook } from '@src/components/space/planet';
 import RocketLottie from '@src/components/space/rocket-lottie';
-import { EASE_OUT } from '@src/components/ui/reveal';
-
-const HEADLINE = ['Convert', 'your', 'ideas', 'into'];
+import { follow, type Point } from '@src/components/space/flight-path';
 
 // x/y are percentages of the rocket box, so the orbit scales with it
 const orbitPath = (rx: number, ry: number, phase: number, steps = 60) => {
@@ -40,16 +38,59 @@ const ORBITERS: {
   },
 ];
 
+// hero scroll progress → ship offset from the frame's centre: a loop over the top right.
+// "box" is in frame sizes; "room" is a fraction of the space right of and above the frame's centre.
+const LOOP: { t: number; in: 'box' | 'room'; at: Point }[] = [
+  { t: 0.02, in: 'box', at: [0, 0] },
+  // 45° first, so the ship leaves the frame unrotated
+  { t: 0.057, in: 'box', at: [0.15, -0.15] },
+  { t: 0.093, in: 'room', at: [0.245, -0.416] },
+  { t: 0.108, in: 'room', at: [0.335, -0.47] },
+  { t: 0.124, in: 'room', at: [0.456, -0.493] },
+  { t: 0.14, in: 'room', at: [0.577, -0.462] },
+  { t: 0.155, in: 'room', at: [0.668, -0.398] },
+  { t: 0.179, in: 'room', at: [0.743, -0.252] },
+  { t: 0.204, in: 'room', at: [0.781, -0.088] },
+  { t: 0.226, in: 'room', at: [0.789, 0.058] },
+  { t: 0.248, in: 'room', at: [0.758, 0.204] },
+  { t: 0.279, in: 'room', at: [0.675, 0.396] },
+  // off-screen before 0.41, where the hero unpins
+  { t: 0.4, in: 'room', at: [1.3, 1] },
+];
+
 const Hero = () => {
   const ref = useRef<HTMLElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const textY = useTransform(scrollYProgress, [0, 0.6], ['0%', '-30%']);
   const textOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
   const horizonY = useTransform(scrollYProgress, [0, 1], ['0%', '-22%']);
   const horizonScale = useTransform(scrollYProgress, [0, 1], [1, 1.25]);
-  const rocketX = useTransform(scrollYProgress, [0.1, 0.8], ['0vw', '40vw']);
-  const rocketY = useTransform(scrollYProgress, [0.1, 0.8], ['0vh', '-90vh']);
+  const shipX = useMotionValue(0);
+  const shipY = useMotionValue(0);
+  const shipRotate = useMotionValue(0);
   const farPlanetY = useTransform(scrollYProgress, [0, 1], ['0%', '160%']);
+
+  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
+    const box = frame.current;
+    if (!box) throw new Error('Hero: missing rocket frame');
+    const { left, top, width, height } = box.getBoundingClientRect();
+    const cx = left + width / 2;
+    const cy = top + height / 2;
+    const at = follow(
+      LOOP.map(({ t }) => t),
+      LOOP.map((p): Point =>
+        p.in === 'box'
+          ? [p.at[0] * width, p.at[1] * width]
+          : [p.at[0] * (window.innerWidth - cx), p.at[1] * cy],
+      ),
+      progress,
+    );
+    shipX.set(at.x);
+    shipY.set(at.y);
+    // the artwork points up-right, so the travel angle needs +45°
+    shipRotate.set(at.heading + 45);
+  });
 
   return (
     <section ref={ref} className="relative h-[170vh]">
@@ -71,63 +112,28 @@ const Hero = () => {
             style={{ y: textY, opacity: textOpacity }}
             className="order-2 text-center md:order-1 md:text-left"
           >
-            <motion.p
-              initial={{ opacity: 0, letterSpacing: '0.8em' }}
-              animate={{ opacity: 1, letterSpacing: '0.35em' }}
-              transition={{ duration: 1.4, ease: EASE_OUT }}
-              className="mb-5 text-xs font-medium text-comet uppercase sm:text-sm"
-            >
-              Development Company
-            </motion.p>
-            <h1 className="font-display text-[clamp(2.6rem,6.2vw,6.5rem)] leading-[0.92] font-bold tracking-tighter">
-              {HEADLINE.map((word, i) => (
-                <motion.span
-                  key={word}
-                  initial={{ opacity: 0, y: '0.5em', filter: 'blur(14px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  transition={{ duration: 1, delay: 0.15 + i * 0.1, ease: EASE_OUT }}
-                  className="mr-[0.22em] inline-block"
-                >
-                  {word}
-                </motion.span>
-              ))}
-              <motion.span
-                initial={{ opacity: 0, scale: 0.6, filter: 'blur(20px)' }}
-                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                transition={{ duration: 1.3, delay: 0.65, ease: EASE_OUT }}
-                className="text-gradient inline-block pb-[0.08em]"
-              >
-                software!
-              </motion.span>
+            <h1 className="font-display text-[clamp(2.25rem,4.6vw,4.75rem)] leading-[1.02] font-bold tracking-tight">
+              Convert your ideas into software!
             </h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1, ease: EASE_OUT }}
-              className="mx-auto mt-6 max-w-xl text-base text-balance text-white/65 sm:text-lg md:mx-0 md:mt-8 md:text-xl"
-            >
+            <p className="mx-auto mt-6 max-w-xl text-base text-white/70 sm:text-lg md:mx-0 md:mt-8 md:text-xl">
               Our goal is to bring your ideas to life and help you develop your business
               successfully
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1.2, ease: EASE_OUT }}
-              className="mt-8 flex flex-wrap justify-center gap-3 md:mt-10 md:justify-start"
-            >
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:mt-10 md:justify-start">
               <Button asChild size="lg">
                 <Link href="/contact">Start Now</Link>
               </Button>
-              <Button asChild size="lg" variant="ghost">
-                <Link href="/projects">Projects</Link>
-              </Button>
-            </motion.div>
+              <Link
+                href="/projects"
+                className="group inline-flex items-center gap-2 text-lg text-white/80 transition-colors hover:text-white"
+              >
+                Projects
+                <ArrowRight className="size-5 transition-transform duration-150 group-hover:translate-x-1" />
+              </Link>
+            </div>
           </motion.div>
 
-          <motion.div
-            style={{ x: rocketX, y: rocketY }}
-            className="pointer-events-none relative order-1 mx-auto w-44 sm:w-56 md:order-2 md:w-full md:max-w-lg"
-          >
+          <div className="pointer-events-none relative order-1 mx-auto w-44 sm:w-56 md:order-2 md:w-full md:max-w-lg">
             {ORBITERS.map(({ path, duration, size, look }) => (
               <motion.div
                 key={duration}
@@ -139,24 +145,23 @@ const Hero = () => {
                 <Planet size={size} {...look} />
               </motion.div>
             ))}
-            <div className="absolute inset-[18%] rounded-full bg-nebula/25 blur-3xl" />
-            <RocketLottie className="animate-float relative z-10 w-full" />
-          </motion.div>
+            <div ref={frame} className="relative z-10">
+              <RocketLottie part="frame" className="w-full" />
+              <motion.div
+                style={{ x: shipX, y: shipY, rotate: shipRotate }}
+                className="absolute inset-0"
+              >
+                <RocketLottie part="ship" className="size-full" />
+              </motion.div>
+            </div>
+          </div>
         </div>
 
         <motion.div
           aria-hidden
           style={{ y: horizonY, scale: horizonScale }}
-          className="absolute top-[82%] left-1/2 aspect-square w-[190vw] max-w-[2600px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#2b0f63_0%,#0c0922_20%,#05040d_50%)] shadow-[0_-2px_0_0_rgb(255_255_255/0.55),0_-30px_120px_10px_rgb(94_207_242/0.35),0_-90px_260px_60px_rgb(161_60_240/0.35),inset_0_40px_100px_-30px_rgb(94_207_242/0.4)]"
+          className="absolute top-[82%] left-1/2 aspect-square w-[190vw] max-w-[2600px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#141130_0%,#0a0820_22%,#05040d_50%)] shadow-[0_-1px_0_0_rgb(255_255_255/0.45),inset_0_28px_70px_-36px_rgb(94_207_242/0.4)]"
         />
-
-        <Link
-          href="#services"
-          aria-label="Services"
-          className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 text-white/50 transition hover:text-white"
-        >
-          <ChevronDown className="size-7 animate-bounce" />
-        </Link>
       </div>
     </section>
   );

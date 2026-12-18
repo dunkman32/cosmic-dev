@@ -1,15 +1,13 @@
 import { useRef, type ReactNode } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import Planet from '@src/components/space/planet';
-import { EASE_OUT } from '@src/components/ui/reveal';
 
 interface PageHeroProps {
   title: ReactNode;
   desc?: string;
-  children?: ReactNode;
 }
 
-const PageHero = ({ title, desc, children }: PageHeroProps) => {
+const PageHero = ({ title, desc }: PageHeroProps) => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '35%']);
@@ -44,25 +42,14 @@ const PageHero = ({ title, desc, children }: PageHeroProps) => {
       </motion.div>
 
       <motion.div style={{ y, opacity }} className="relative">
-        <motion.h1
-          initial={{ opacity: 0, y: 50, filter: 'blur(14px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1.1, ease: EASE_OUT }}
-          className="font-display text-[clamp(3rem,10vw,8rem)] leading-[0.95] font-bold tracking-tighter"
-        >
+        <h1 className="font-display text-[clamp(2.75rem,8vw,6rem)] leading-none font-bold tracking-tight">
           {title}
-        </motion.h1>
+        </h1>
         {desc && (
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3, ease: EASE_OUT }}
-            className="mx-auto mt-8 max-w-2xl text-lg text-balance text-white/65 md:text-xl"
-          >
+          <p className="mx-auto mt-8 max-w-2xl text-lg text-balance text-white/70 md:text-xl">
             {desc}
-          </motion.p>
+          </p>
         )}
-        {children}
       </motion.div>
     </section>
   );

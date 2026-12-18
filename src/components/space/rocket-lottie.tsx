@@ -2,7 +2,9 @@ import type { AnimationItem } from 'lottie-web';
 import { cn } from '@src/components/lib/utils';
 import animationData from '@src/components/shared/images/brand/rocket-logo.json';
 
-const play = (container: HTMLDivElement) => {
+type Part = 'ship' | 'frame';
+
+const play = (part: Part) => (container: HTMLDivElement) => {
   let anim: AnimationItem | undefined;
   let disposed = false;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +17,12 @@ const play = (container: HTMLDivElement) => {
       loop: false,
       autoplay: !reduced,
       // lottie-web mutates the data it is given
-      animationData: structuredClone(animationData),
+      animationData: structuredClone({
+        ...animationData,
+        layers: animationData.layers.filter(
+          (layer) => (layer.nm === 'rocket') === (part === 'ship'),
+        ),
+      }),
     });
     if (reduced) anim.goToAndStop(anim.totalFrames - 1, true);
   });
@@ -26,8 +33,11 @@ const play = (container: HTMLDivElement) => {
   };
 };
 
-const RocketLottie = ({ className }: { className?: string }) => (
-  <div ref={play} aria-hidden className={cn('aspect-square', className)} />
+// stable refs: an inline ref callback would reload the animation on every render
+const PLAY = { ship: play('ship'), frame: play('frame') };
+
+const RocketLottie = ({ part, className }: { part: Part; className?: string }) => (
+  <div ref={PLAY[part]} aria-hidden className={cn('aspect-square', className)} />
 );
 
 export default RocketLottie;
