@@ -6,6 +6,7 @@ import ouchi from '@src/components/shared/images/ouchi.png';
 import asg from '@src/components/shared/images/asg.jpg';
 import datafest from '@src/components/shared/images/datafest.jpg';
 import dealers from '@src/components/shared/images/dealers-app.png';
+import enjoyGeorgia from '@src/components/shared/images/enjoygeorgia.jpg';
 
 export const projects = [
   {
@@ -63,5 +64,12 @@ export const projects = [
     title: 'Caucasus Auto Dealers application',
     text: 'Caucasus Auto Import offers you to become our partner and enjoy the following benefits: having personal codes at the US insurance auctions - Copart and IAAI and participating independently, without intermediaries.',
     link: 'https://my.cai.ge/login',
+  },
+  {
+    id: 9,
+    icon: enjoyGeorgia,
+    title: 'Enjoy Georgia',
+    text: 'Private and small-group tours across Georgia — Kazbegi, Svaneti, Gudauri, Tbilisi, food and hidden places. Planned around you by locals.',
+    link: 'https://enjoygeorgia.co/en',
   },
 ];
