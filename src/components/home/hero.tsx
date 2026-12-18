@@ -179,6 +179,11 @@ const Hero = () => {
           style={{ y: horizonY }}
           className="absolute top-[82%] left-1/2 aspect-square w-[190vw] max-w-[2600px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#141130_0%,#0a0820_22%,#05040d_50%)] shadow-[0_-1px_0_0_rgb(255_255_255/0.45),inset_0_28px_70px_-36px_rgb(94_207_242/0.4)] md:will-change-transform"
         />
+        {/* the hero's edge cuts the horizon; this fades the cut into the page */}
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-space md:h-40"
+        />
       </div>
     </section>
   );
