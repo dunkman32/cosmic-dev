@@ -9,7 +9,7 @@ import { Input } from '@src/components/ui/input';
 import { Textarea } from '@src/components/ui/textarea';
 import { Button } from '@src/components/ui/button';
 import GoogleCaptcha from '@src/components/shared/google-captcha';
-import rocket from '@src/components/shared/images/brand/rocket.svg';
+import rocketShip from '@src/components/shared/images/brand/rocket-ship.svg';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
@@ -68,7 +68,7 @@ const ContactUs = () => {
             style={{ animation: 'orbit 14s linear infinite' }}
           >
             <Image
-              src={rocket}
+              src={rocketShip}
               alt=""
               className="absolute -top-8 left-1/2 w-16 -translate-x-1/2 rotate-45"
             />
